@@ -853,16 +853,23 @@ button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
   gap: 5px;
 }
 .demo-pill {
-  min-height: 44px;
-  padding: 5px 5px;
+  min-height: 46px;
+  padding: 4px 3px;
   border-radius: 13px;
   background: #FFFFFF;
   border: 2.5px solid var(--ink);
   box-shadow: 0 3px 0 var(--ink);
-  font-size: 12.5px;
+  font-size: 11.5px;
+  line-height: 1.22;
   font-weight: 900;
   color: var(--ink);
-  white-space: nowrap;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  white-space: normal;
+  overflow: hidden;
 }
 .demo-pill.active {
   background: var(--gold-soft);
@@ -978,20 +985,20 @@ button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
       <button id="btnWelcome" class="big-voice-circle" aria-label="اسمعي الترحيب">🔊</button>
     </div>
 
-    <!-- Step 1: Two Clear Lessons (Basics + Tricky Before/After/Ela!) -->
+    <!-- Step 1: Two Clear Entry Points to the 5-Step Zero-Multiplication Logic Foundation! -->
     <div class="learn-grid">
       <button class="learn-cta" id="btnStartLesson">
-        <div class="learn-icon">📖</div>
+        <div class="learn-icon">🍕</div>
         <div>
-          <h2>تعالي أفهمك الساعة الأول!</h2>
-          <span>٤ خطوات: بالظبط / ونص / وربع وإلا ربع</span>
+          <h2>افهمي لوجيك الساعة من الأول!</h2>
+          <span>٥ خطوات بالجمع والطرح والفطيرة (بدون ضرب ولا قسمة)</span>
         </div>
       </button>
       <button class="learn-cta smart-cta" id="btnStartSmartLesson">
-        <div class="learn-icon">🧠</div>
+        <div class="learn-icon">⏪</div>
         <div>
-          <h2>شرح الأسئلة الذكية!</h2>
-          <span>٤ خطوات: قبل / بعد / إلا تلت وإلا خمسة</span>
+          <h2>سر «إلا» و«قبل وبعد»</h2>
+          <span>افهمي الأسئلة اللّافة بالطرح من ٦٠ بسهولة!</span>
         </div>
       </button>
     </div>
@@ -1137,6 +1144,9 @@ button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
             <!-- Visual 5-Minute Hop Arcs Layer (Smart Lesson & Level 5 Before/After!) -->
             <g id="hopArcsLayer" pointer-events="none"></g>
 
+            <!-- Foundation Logic Visuals Layer (5-dot skip-counting + 4-slice Pizza Quarters!) -->
+            <g id="logicLayer" pointer-events="none"></g>
+
             <!-- Subtle ticks & optional 5-min labels (ONLY in L4/L5/Smart Lesson) -->
             <g id="ticksLayer"></g>
             <g id="minNumsLayer" opacity="0"></g>
@@ -1234,7 +1244,7 @@ button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 /* =====================================================================
    LOLO'S MAGIC CLOCK V2 — ZERO ANNOYING SFX, CRYSTAL-CLEAR AGE-7 UX
    ===================================================================== */
-const AUDIO_B64 = {"h_1": "audio/h_1.mp3", "h_10": "audio/h_10.mp3", "h_11": "audio/h_11.mp3", "h_12": "audio/h_12.mp3", "h_2": "audio/h_2.mp3", "h_3": "audio/h_3.mp3", "h_4": "audio/h_4.mp3", "h_5": "audio/h_5.mp3", "h_6": "audio/h_6.mp3", "h_7": "audio/h_7.mp3", "h_8": "audio/h_8.mp3", "h_9": "audio/h_9.mp3", "hint_ela_roba": "audio/hint_ela_roba.mp3", "hint_general": "audio/hint_general.mp3", "hint_smart": "audio/hint_smart.mp3", "lesson_1": "audio/lesson_1.mp3", "lesson_2": "audio/lesson_2.mp3", "lesson_3": "audio/lesson_3.mp3", "lesson_4": "audio/lesson_4.mp3", "lvl1_intro": "audio/lvl1_intro.mp3", "lvl2_intro": "audio/lvl2_intro.mp3", "lvl3_intro": "audio/lvl3_intro.mp3", "lvl4_intro": "audio/lvl4_intro.mp3", "lvl5_intro": "audio/lvl5_intro.mp3", "lvl_complete": "audio/lvl_complete.mp3", "m1_1": "audio/m1_1.mp3", "m1_2": "audio/m1_2.mp3", "m1_3": "audio/m1_3.mp3", "m1_4": "audio/m1_4.mp3", "m2_1": "audio/m2_1.mp3", "m2_2": "audio/m2_2.mp3", "m2_3": "audio/m2_3.mp3", "m2_4": "audio/m2_4.mp3", "m3_1": "audio/m3_1.mp3", "m3_2": "audio/m3_2.mp3", "m3_3": "audio/m3_3.mp3", "m3_4": "audio/m3_4.mp3", "m4_1": "audio/m4_1.mp3", "m4_2": "audio/m4_2.mp3", "m4_3": "audio/m4_3.mp3", "m4_4": "audio/m4_4.mp3", "m4_5": "audio/m4_5.mp3", "m5_1": "audio/m5_1.mp3", "m5_2": "audio/m5_2.mp3", "m5_3": "audio/m5_3.mp3", "m5_4": "audio/m5_4.mp3", "m5_5": "audio/m5_5.mp3", "m5_6": "audio/m5_6.mp3", "m5_7": "audio/m5_7.mp3", "m5_8": "audio/m5_8.mp3", "min_0": "audio/min_0.mp3", "min_10": "audio/min_10.mp3", "min_15": "audio/min_15.mp3", "min_20": "audio/min_20.mp3", "min_25": "audio/min_25.mp3", "min_30": "audio/min_30.mp3", "min_35": "audio/min_35.mp3", "min_40": "audio/min_40.mp3", "min_45": "audio/min_45.mp3", "min_5": "audio/min_5.mp3", "min_50": "audio/min_50.mp3", "min_55": "audio/min_55.mp3", "smart_1": "audio/smart_1.mp3", "smart_2": "audio/smart_2.mp3", "smart_3": "audio/smart_3.mp3", "smart_4": "audio/smart_4.mp3", "try_1": "audio/try_1.mp3", "try_2": "audio/try_2.mp3", "try_3": "audio/try_3.mp3", "welcome": "audio/welcome.mp3", "win_1": "audio/win_1.mp3", "win_2": "audio/win_2.mp3", "win_3": "audio/win_3.mp3", "win_4": "audio/win_4.mp3"};
+const AUDIO_B64 = {"h_1": "audio/h_1.mp3", "h_10": "audio/h_10.mp3", "h_11": "audio/h_11.mp3", "h_12": "audio/h_12.mp3", "h_2": "audio/h_2.mp3", "h_3": "audio/h_3.mp3", "h_4": "audio/h_4.mp3", "h_5": "audio/h_5.mp3", "h_6": "audio/h_6.mp3", "h_7": "audio/h_7.mp3", "h_8": "audio/h_8.mp3", "h_9": "audio/h_9.mp3", "hint_ela_roba": "audio/hint_ela_roba.mp3", "hint_general": "audio/hint_general.mp3", "hint_smart": "audio/hint_smart.mp3", "logic_1": "audio/logic_1.mp3", "logic_2": "audio/logic_2.mp3", "logic_3": "audio/logic_3.mp3", "logic_4": "audio/logic_4.mp3", "logic_5": "audio/logic_5.mp3", "lvl1_intro": "audio/lvl1_intro.mp3", "lvl2_intro": "audio/lvl2_intro.mp3", "lvl3_intro": "audio/lvl3_intro.mp3", "lvl4_intro": "audio/lvl4_intro.mp3", "lvl5_intro": "audio/lvl5_intro.mp3", "lvl_complete": "audio/lvl_complete.mp3", "m1_1": "audio/m1_1.mp3", "m1_2": "audio/m1_2.mp3", "m1_3": "audio/m1_3.mp3", "m1_4": "audio/m1_4.mp3", "m2_1": "audio/m2_1.mp3", "m2_2": "audio/m2_2.mp3", "m2_3": "audio/m2_3.mp3", "m2_4": "audio/m2_4.mp3", "m3_1": "audio/m3_1.mp3", "m3_2": "audio/m3_2.mp3", "m3_3": "audio/m3_3.mp3", "m3_4": "audio/m3_4.mp3", "m4_1": "audio/m4_1.mp3", "m4_2": "audio/m4_2.mp3", "m4_3": "audio/m4_3.mp3", "m4_4": "audio/m4_4.mp3", "m4_5": "audio/m4_5.mp3", "m5_1": "audio/m5_1.mp3", "m5_2": "audio/m5_2.mp3", "m5_3": "audio/m5_3.mp3", "m5_4": "audio/m5_4.mp3", "m5_5": "audio/m5_5.mp3", "m5_6": "audio/m5_6.mp3", "m5_7": "audio/m5_7.mp3", "m5_8": "audio/m5_8.mp3", "min_0": "audio/min_0.mp3", "min_10": "audio/min_10.mp3", "min_15": "audio/min_15.mp3", "min_20": "audio/min_20.mp3", "min_25": "audio/min_25.mp3", "min_30": "audio/min_30.mp3", "min_35": "audio/min_35.mp3", "min_40": "audio/min_40.mp3", "min_45": "audio/min_45.mp3", "min_5": "audio/min_5.mp3", "min_50": "audio/min_50.mp3", "min_55": "audio/min_55.mp3", "try_1": "audio/try_1.mp3", "try_2": "audio/try_2.mp3", "try_3": "audio/try_3.mp3", "welcome": "audio/welcome.mp3", "win_1": "audio/win_1.mp3", "win_2": "audio/win_2.mp3", "win_3": "audio/win_3.mp3", "win_4": "audio/win_4.mp3"};
 
 // ---- Digits (123 <-> ١٢٣) ----
 const AR_DIGITS = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
@@ -1313,16 +1323,16 @@ function speakTime(h12, m) {
   playClips([`h_${p.spokenH}`, p.suffixKey], null, 25);
 }
 
-// ---- 4-STEP INTERACTIVE LESSON DATA ----
+// ---- 5-STEP ZERO-MULTIPLICATION LOGIC FOUNDATION (ONLY +5, +15, -5, -15 & 4-SLICE PIZZA!) ----
 const LESSON_STEPS = [
   {
-    id: 'lesson_1',
+    id: 'logic_1',
+    kind: 'hours',
     icon: '🟠',
-    title: '١) العقرب القصير = الساعة',
-    sub: 'دوسي على أي رقم وشوفي العقرب البرتقالي بيروحله!',
-    h: 3, m: 0, am: true,
-    dimMin: true,
-    callout: '🟠 العقرب البرتقالي القصير بيشاور على رقم الساعة — جربي دوسي على رقم 5 أو 8!',
+    title: '١) العقرب القصير = رقم الساعة',
+    sub: 'دوسي على أي رقم في الساعة وشوفي البرتقالي بيروحله!',
+    h: 3, m: 0, am: true, dimMin: true,
+    callout: '🟠 العقرب البرتقالي القصير بيشاور على رقم الساعة — دوسي على 5 أو 8 وجربي!',
     calloutKind: 'warm',
     demos: [
       { label: 'الساعة 3', h: 3, m: 0 },
@@ -1331,107 +1341,55 @@ const LESSON_STEPS = [
     ]
   },
   {
-    id: 'lesson_2',
-    icon: '✨',
-    title: '٢) الطويل فوق عند ١٢ = بالظبط',
-    sub: 'لما العقرب الأزرق يقف فوق عند 12 نقول «بالظبط»',
-    h: 7, m: 0, am: true,
-    dimMin: false,
-    callout: '✨ البرتقالي عند 7 + الأزرق فوق عند 12 ➔ الساعة 7 بالظبط!',
-    calloutKind: 'warm',
-    demos: [
-      { label: '3 بالظبط', h: 3, m: 0 },
-      { label: '7 بالظبط', h: 7, m: 0 },
-      { label: '10 بالظبط', h: 10, m: 0 },
-    ]
+    id: 'logic_2',
+    kind: 'add5',
+    icon: '✋',
+    title: '٢) ليه الساعة 60 دقيقة؟ (بالجمع +5 بس!)',
+    sub: 'بين كل رقم ورقم 5 نقط — دوسي «زوّدي 5» وعدّي معايا!',
+    h: 12, m: 15, am: true, initAddMins: 15,
+    callout: '✋ بالجمع بس (بدون ضرب!): 5 + 5 + 5 = 15 دقيقة — دوسي «+5» ولفي لحد 60!',
+    calloutKind: 'warm'
   },
   {
-    id: 'lesson_3',
+    id: 'logic_3',
+    kind: 'pizza',
     icon: '🍕',
-    title: '٣) الطويل تحت عند ٦ = ونص',
-    sub: 'بيلوّن نص الدايرة! والبرتقالي بيبقى في النص بين الرقمين',
-    h: 3, m: 30, am: false,
-    dimMin: false,
-    callout: '🍕 بصي! البرتقالي في النص بين 3 و 4 — يبقى لسه الساعة 3 ونص (موصلتش لـ 4!)',
-    calloutKind: 'good',
+    title: '٣) سر الفطيرة: 4 حتت قد بعض! (بدون قسمة)',
+    sub: 'كل حتة = 15 دقيقة — دوسي على حتت الفطيرة وشوفي الجمع!',
+    h: 3, m: 15, am: false, initSlices: 1,
+    callout: '🍕 حتة واحدة (ربع) = 5 + 5 + 5 = 15 دقيقة (عند 3)! جربي حتتين و3 حتت!',
+    calloutKind: 'good'
+  },
+  {
+    id: 'logic_4',
+    kind: 'ela_sub',
+    icon: '➖',
+    title: '٤) سر «و (+)» و«إلا (- فاضل كام من 60؟)»',
+    sub: 'اليمين جمع (+) والشمال طرح من 60 (-) — جربي الأزرار!',
+    refH: 9, refM: 0, h: 8, m: 45, am: true, initJump: -15,
+    callout: '➖ بالطرح: 60 - 15 = 45 دقيقة ➔ فاضل حتة واحدة (15 د) وتوصل لـ 9 (9 إلا ربع)!',
+    calloutKind: 'pink',
     demos: [
-      { label: '⭕ 3 بالظبط', h: 3, m: 0 },
-      { label: '◑ 3 ونص!', h: 3, m: 30 },
+      { label: 'إلا خمسة', jump: -5,  eq: '➖ 60 - 5 = 55 ➔ فاضل 5 دقايق بس وتبقى 9! (08:55)' },
+      { label: 'إلا عشرة', jump: -10, eq: '➖ 60 - 10 = 50 ➔ فاضل 10 دقايق وتبقى 9! (08:50)' },
+      { label: 'إلا ربع',  jump: -15, eq: '➖ 60 - 15 = 45 ➔ فاضل حتة واحدة (15 د) وتبقى 9! (08:45)' },
+      { label: 'إلا تلت',  jump: -20, eq: '➖ 60 - 20 = 40 ➔ فاضل 20 دقيقة (4 نطات) وتبقى 9! (08:40)' },
     ]
   },
   {
-    id: 'lesson_4',
-    icon: '🔴',
-    title: '٤) عند ٣ «وربع» ... وعند ٩ «إلا ربع»',
-    sub: 'شوفي الفرق بين الربع الأزرق والربع الوردي الفاضل!',
-    h: 2, m: 45, am: false,
-    dimMin: false,
-    callout: '🔴 هنا فاضل حتة وردي واحدة وتوصل لـ 3 ➔ عشان كده اسمها «الساعة 3 إلا ربع»!',
-    calloutKind: 'pink',
-    demos: [
-      { label: '◔ 2 وربع (عند 3)', h: 2, m: 15 },
-      { label: '◕ 3 إلا ربع (عند 9)', h: 2, m: 45 },
-      { label: '⭕ 3 بالظبط!', h: 3, m: 0 },
-    ]
-  }
-];
-
-// ---- 4-STEP SMART LESSON DATA (إلا خمسة / إلا عشرة / إلا ربع / إلا تلت + قبل ⏪ / بعد ⏩) ----
-const SMART_LESSON_STEPS = [
-  {
-    id: 'smart_1',
-    icon: '🔍',
-    title: '١) سر كلمة «إلا» (فاضل كام لـ ١٢؟)',
-    sub: 'عدّي النطات لورا من 12: إلا خمسة، إلا عشرة، إلا ربع، إلا تلت!',
-    refH: 9, refM: 0, h: 8, m: 40, am: true, initJump: -20,
-    callout: '🔴 عند 8 فاضل 4 نطات (20 دقيقة) وتبقى 9 ➔ عشان كده اسمها «9 إلا تلت» (08:40)!',
-    calloutKind: 'pink',
-    demos: [
-      { label: 'إلا خمسة', jump: -5 },
-      { label: 'إلا عشرة', jump: -10 },
-      { label: 'إلا ربع', jump: -15 },
-      { label: 'إلا تلت', jump: -20 },
-    ]
-  },
-  {
-    id: 'smart_2',
+    id: 'logic_5',
+    kind: 'before_after',
     icon: '⏪',
-    title: '٢) 9:00 — قبل ربع ساعة كانت كام؟',
-    sub: '«قبل» = نرجع 3 نطات لورا! شوفي العقرب بيعدي 12 ويرجع لـ 8!',
+    title: '٥) «قبل (- طرح)» و«بعد (+ جمع)» من 9:00!',
+    sub: '9:00 بتسلّفنا ساعة (60 دقيقة) فتبقى 8 ومعانا 60 دقيقة نطرح منهم!',
     refH: 9, refM: 0, h: 9, m: 0, am: true, initJump: 0,
-    callout: '⏪ دوسي «ارجعي ربع ساعة» وشوفيها بترجع 3 نطات: 8:55 ➔ 8:50 ➔ 8:45 (9 إلا ربع)!',
+    callout: '⏪ دوسي «قبل ربع ساعة» وشوفي 9:00 بتتحول لـ 8 و 60 دقيقة ➔ 60 - 15 = 45 (8:45)!',
     calloutKind: 'pink',
     demos: [
-      { label: '🏁 دلوقتي 9:00', jump: 0 },
-      { label: '⏪ قبل ربع ساعة (-15)', jump: -15, animate: true },
-    ]
-  },
-  {
-    id: 'smart_3',
-    icon: '⏱️',
-    title: '٣) قبل 5 / 10 دقايق / نص ساعة!',
-    sub: 'جربي كل رجعة من الساعة 9:00 وشوفي النتيجة!',
-    refH: 9, refM: 0, h: 8, m: 50, am: true, initJump: -10,
-    callout: '⏪ من 9:00: نطتين لورا = 9 إلا عشرة (8:50)، ونص دايرة لورا = 8 ونص (8:30)!',
-    calloutKind: 'pink',
-    demos: [
-      { label: '⏪ قبل 5 دقايق', jump: -5, animate: true },
-      { label: '⏪ قبل 10 دقايق', jump: -10, animate: true },
-      { label: '⏪ قبل نص ساعة', jump: -30, animate: true },
-    ]
-  },
-  {
-    id: 'smart_4',
-    icon: '⚡',
-    title: '٤) الفرق بين «قبل ⏪» و«بعد ⏩»',
-    sub: '«قبل» نرجع لورا عكس العقرب — «بعد» نمشي لقدّام مع العقرب!',
-    refH: 4, refM: 0, h: 4, m: 0, am: false, initJump: 0,
-    callout: '⚡ من 4:00: قبل ربع ساعة = 4 إلا ربع (3:45) | بعد ربع ساعة = 4 وربع (4:15)!',
-    calloutKind: 'good',
-    demos: [
-      { label: '⏪ قبل ربع ساعة', jump: -15, animate: true },
-      { label: '🏁 4:00', jump: 0 },
-      { label: '⏩ بعد ربع ساعة', jump: 15, animate: true },
+      { label: '⏪ قبل ربع<br><small dir="ltr">-15</small>', jump: -15, animate: true, eq: '⏪ استلفنا ساعة (8 و 60 د) ➔ 60 - 15 = 45 ➔ الساعة 8:45 (9 إلا ربع)!' },
+      { label: '⏪ قبل 10<br><small dir="ltr">-10</small>',  jump: -10, animate: true, eq: '⏪ استلفنا ساعة (8 و 60 د) ➔ 60 - 10 = 50 ➔ الساعة 8:50 (9 إلا عشرة)!' },
+      { label: '⏪ قبل نص<br><small dir="ltr">-30</small>',  jump: -30, animate: true, eq: '⏪ استلفنا ساعة (8 و 60 د) ➔ 60 - 30 = 30 ➔ الساعة 8:30 (8 ونص)!' },
+      { label: '⏩ بعد ربع<br><small dir="ltr">+15</small>', jump: 15,  animate: true, eq: '⏩ جمع لقدّام: 9:00 + 15 دقيقة = 9:15 (9 وربع)!' },
     ]
   }
 ];
@@ -1491,9 +1449,10 @@ const LEVELS = {
 };
 
 // ---- State ----
-let currentMode = 'home'; // 'home' | 'lesson' | 'smartLesson' | 'sandbox' | 'lvl1'..'lvl5'
+let currentMode = 'home'; // 'home' | 'lesson' | 'sandbox' | 'lvl1'..'lvl5'
 let lessonIdx = 0;
-let smartIdx = 0;
+let logicAddMins = 15; // 0..60 for Step 2 (+5 dot counter)
+let logicPizzaSlices = 1; // 1..4 for Step 3 (4-slice pizza)
 let missionIdx = 0;
 let curH = 3;
 let curM = 0;
@@ -1660,8 +1619,7 @@ function chugTrain() {
 function curMission() { return LEVELS[currentMode] ? LEVELS[currentMode].missions[missionIdx] : null; }
 function isReadMode() { const m = curMission(); return !!(m && m.type === 'read'); }
 function getStep() {
-  if (currentMode === 'sandbox' || currentMode === 'smartLesson') return 5;
-  if (currentMode === 'lesson') return 15;
+  if (currentMode === 'sandbox' || currentMode === 'lesson') return 5;
   const lv = LEVELS[currentMode];
   if (!lv) return 5;
   if (lv.minMode === 'locked') return 0;
@@ -1710,12 +1668,86 @@ function animateTimeJump(rH, rM, targetJump, onFinish = null) {
   }, 260);
 }
 
+// Draw Foundation Logic visuals: 5-dot skip-counting (+5) in Step 2 AND 4-slice Pizza Quarters (+15) in Step 3!
+function renderLogicVisuals() {
+  const g = document.getElementById('logicLayer');
+  if (!g) return;
+  g.innerHTML = '';
+  if (currentMode !== 'lesson') return;
+  const st = LESSON_STEPS[lessonIdx];
+  const NS = 'http://www.w3.org/2000/svg';
+
+  if (st.kind === 'add5') {
+    // Highlight individual glowing minute dots (5 per block!) from 1 up to logicAddMins!
+    for (let m = 1; m <= logicAddMins; m++) {
+      const deg = (m % 60) * 6;
+      const pt = polar(114, deg);
+      const isFifth = (m % 5 === 0);
+      const c = document.createElementNS(NS, 'circle');
+      c.setAttribute('cx', pt.x.toFixed(1));
+      c.setAttribute('cy', pt.y.toFixed(1));
+      c.setAttribute('r', isFifth ? '5.2' : '3.2');
+      c.setAttribute('fill', isFifth ? '#F97316' : '#0284C7');
+      c.setAttribute('stroke', '#FFFFFF');
+      c.setAttribute('stroke-width', isFifth ? '1.5' : '0.8');
+      g.appendChild(c);
+    }
+  } else if (st.kind === 'pizza') {
+    // Draw 4 clear Pizza-Slice Quarters with bold "15" inside each filled slice!
+    const sliceColors = ['#FDE68A', '#BAE6FD', '#BBF7D0', '#DDD6FE'];
+    const sliceStrokes = ['#D97706', '#0284C7', '#059669', '#7C3AED'];
+    for (let s = 0; s < 4; s++) {
+      const startDeg = s * 90;
+      const endDeg = (s + 1) * 90;
+      const filled = s < logicPizzaSlices;
+      const isMissing4th = (logicPizzaSlices === 3 && s === 3);
+
+      const p = document.createElementNS(NS, 'path');
+      p.setAttribute('d', piePath(118, startDeg, endDeg));
+      p.setAttribute('fill', filled ? sliceColors[s] : (isMissing4th ? '#FFE4E6' : 'transparent'));
+      p.setAttribute('opacity', filled ? '0.62' : (isMissing4th ? '0.7' : '0'));
+      p.setAttribute('stroke', filled ? sliceStrokes[s] : (isMissing4th ? '#E11D48' : '#CBD5E1'));
+      p.setAttribute('stroke-width', '2.4');
+      if (isMissing4th) p.setAttribute('stroke-dasharray', '6 4');
+      g.appendChild(p);
+
+      // Put crisp "15" label right in the middle of each filled slice (or "فاضل 15" in empty 4th slice!)
+      const midPt = polar(64, startDeg + 45);
+      if (filled || isMissing4th) {
+        const bg = document.createElementNS(NS, 'rect');
+        bg.setAttribute('x', (midPt.x - 19).toFixed(1));
+        bg.setAttribute('y', (midPt.y - 11).toFixed(1));
+        bg.setAttribute('width', '38');
+        bg.setAttribute('height', '22');
+        bg.setAttribute('rx', '11');
+        bg.setAttribute('fill', isMissing4th ? '#E11D48' : '#FFFFFF');
+        bg.setAttribute('stroke', isMissing4th ? '#9F1239' : sliceStrokes[s]);
+        bg.setAttribute('stroke-width', '2');
+        g.appendChild(bg);
+
+        const t = document.createElementNS(NS, 'text');
+        t.setAttribute('x', midPt.x.toFixed(1));
+        t.setAttribute('y', (midPt.y + 5).toFixed(1));
+        t.setAttribute('text-anchor', 'middle');
+        t.setAttribute('font-size', '13');
+        t.setAttribute('font-weight', '900');
+        t.setAttribute('direction', 'ltr');
+        t.setAttribute('unicode-bidi', 'isolate');
+        t.setAttribute('fill', isMissing4th ? '#FFFFFF' : '#1E293B');
+        t.textContent = isMissing4th ? `\u2066-${fmtNum(15)}\u2069` : fmtNum(15);
+        g.appendChild(t);
+      }
+    }
+  }
+}
+
 // Draw crisp 5-minute Hop Arcs (pink/magenta backward ⏪, emerald green forward ⏩) + Start Flag
 function renderHopArcs() {
   const g = document.getElementById('hopArcsLayer');
   g.innerHTML = '';
   const m = curMission();
-  const isJumpView = (currentMode === 'smartLesson') || (currentMode === 'lvl5' && m && m.isTimeTravel);
+  const isLessonJump = (currentMode === 'lesson' && (LESSON_STEPS[lessonIdx].kind === 'ela_sub' || LESSON_STEPS[lessonIdx].kind === 'before_after'));
+  const isJumpView = isLessonJump || (currentMode === 'lvl5' && m && m.isTimeTravel);
   if (!isJumpView) return;
 
   const NS = 'http://www.w3.org/2000/svg';
@@ -1815,29 +1847,35 @@ function renderClock() {
   const isRead = isReadMode();
   const showGuides = !isRead;
 
-  // 4-corner Arabic Signposts (بالظبط / وربع / ونص / إلا ربع) — visible in Lessons, Sandbox, L1-L3, L5 set!
-  const showSignposts = (currentMode === 'lesson' || currentMode === 'smartLesson' || currentMode === 'sandbox' || currentMode === 'lvl1' || currentMode === 'lvl2' || currentMode === 'lvl3' || (currentMode === 'lvl5' && !isRead));
+  // 4-corner Arabic Signposts (بالظبط / وربع / ونص / إلا ربع)
+  const showSignposts = (currentMode === 'lesson' || currentMode === 'sandbox' || currentMode === 'lvl1' || currentMode === 'lvl2' || currentMode === 'lvl3' || (currentMode === 'lvl5' && !isRead));
   document.getElementById('signpostsLayer').setAttribute('opacity', showSignposts ? '1' : '0');
 
-  // Optional 5-min outer dots in L4 set, Smart Lesson, and L5 set!
-  const show5Min = ((currentMode === 'lvl4' || currentMode === 'lvl5') && !isRead) || currentMode === 'smartLesson';
+  // Optional 5-min outer dots in L4/L5 set AND Lesson Steps 2, 4, 5!
+  const lessonKind = currentMode === 'lesson' ? LESSON_STEPS[lessonIdx].kind : '';
+  const show5Min = ((currentMode === 'lvl4' || currentMode === 'lvl5') && !isRead) || (currentMode === 'lesson' && (lessonKind === 'add5' || lessonKind === 'ela_sub' || lessonKind === 'before_after'));
   document.getElementById('minNumsLayer').setAttribute('opacity', show5Min ? '1' : '0');
 
-  // Render 5-min visual hop arcs (for Smart Lesson & Level 5 Before/After!)
+  // Render Foundation Logic visuals (+5 dots / 4-slice Pizza) + 5-min hop arcs!
+  renderLogicVisuals();
   renderHopArcs();
+
+  // Hide normal blue/orange wedges during Step 3 Pizza view so the 4 colored Pizza slices shine cleanly!
+  const isPizzaView = (currentMode === 'lesson' && lessonKind === 'pizza');
 
   // Hour House Wedge + Halo
   const zStart = (curH % 12) * 30;
-  document.getElementById('hourZonePath').setAttribute('d', showGuides ? piePath(120, zStart, zStart + 30) : '');
+  document.getElementById('hourZonePath').setAttribute('d', (showGuides && !isPizzaView) ? piePath(120, zStart, zStart + 30) : '');
   for (let h = 1; h <= 12; h++) {
     const el = document.getElementById('halo_' + h);
-    if (el) el.setAttribute('fill', (showGuides && h === curH) ? 'rgba(249,115,22,0.22)' : 'transparent');
+    if (el) el.setAttribute('fill', (showGuides && !isPizzaView && h === curH) ? 'rgba(249,115,22,0.22)' : 'transparent');
   }
 
   // Blue Minute Pie & Pink Quarter-To (:45) Slice
-  document.getElementById('minutePiePath').setAttribute('d', (showGuides && !dimMin && mDeg > 0.5) ? piePath(120, 0, mDeg) : '');
+  const pieDeg = (currentMode === 'lesson' && lessonKind === 'add5' && logicAddMins === 60) ? 359.9 : mDeg;
+  document.getElementById('minutePiePath').setAttribute('d', (showGuides && !dimMin && !isPizzaView && pieDeg > 0.5) ? piePath(120, 0, pieDeg) : '');
   const qt = document.getElementById('quarterToPath');
-  if (showGuides && !dimMin && (curM === 45 || (liveDragMinDeg !== null && mDeg >= 255 && mDeg <= 285))) {
+  if (showGuides && !dimMin && !isPizzaView && (curM === 45 || (liveDragMinDeg !== null && mDeg >= 255 && mDeg <= 285))) {
     qt.setAttribute('d', piePath(120, 270, 360));
     qt.setAttribute('opacity', '0.28');
   } else {
@@ -1846,7 +1884,7 @@ function renderClock() {
   }
 
   const strip = document.getElementById('handModeStrip');
-  if (strip) strip.style.display = (currentMode === 'smartLesson' || isRead) ? 'none' : 'grid';
+  if (strip) strip.style.display = (currentMode === 'lesson' || isRead) ? 'none' : 'grid';
 
   // Readout pill visibility
   const readout = document.getElementById('clockReadout');
@@ -1857,13 +1895,25 @@ function renderClock() {
   const mNow = curMission();
   const isL5Jump = (currentMode === 'lvl5' && mNow && mNow.isTimeTravel);
 
-  if (currentMode === 'lesson' || currentMode === 'smartLesson' || currentMode === 'sandbox') {
+  if (currentMode === 'lesson' || currentMode === 'sandbox') {
     readout.style.display = 'flex';
     digPill.style.display = 'inline-flex';
     spPill.style.display = 'inline-flex';
-    document.getElementById('digH').textContent = fmtNum(curH, true);
-    document.getElementById('digM').textContent = fmtNum(curM, true);
-    spPill.textContent = ph.text;
+    if (currentMode === 'lesson' && lessonKind === 'add5') {
+      document.getElementById('digH').textContent = fmtNum(12, true);
+      document.getElementById('digM').textContent = fmtNum(logicAddMins === 60 ? 0 : logicAddMins, true);
+      spPill.textContent = `✋ المجموع: ${fmtNum(logicAddMins)} دقيقة`;
+    } else if (currentMode === 'lesson' && lessonKind === 'pizza') {
+      const minsP = logicPizzaSlices * 15;
+      document.getElementById('digH').textContent = fmtNum(logicPizzaSlices === 4 ? 4 : 3, true);
+      document.getElementById('digM').textContent = fmtNum(minsP === 60 ? 0 : minsP, true);
+      const pLabels = ['', '🍕 حتة = ربع (15 د)', '🍕 حتتين = نص (30 د)', '🍕 3 حتت = 45 د (إلا ربع)', '🍕 4 حتت = ساعة (60 د)'];
+      spPill.textContent = pLabels[logicPizzaSlices];
+    } else {
+      document.getElementById('digH').textContent = fmtNum(curH, true);
+      document.getElementById('digM').textContent = fmtNum(curM, true);
+      spPill.textContent = ph.text;
+    }
     jpPill.style.display = 'none';
   } else if (isL5Jump) {
     readout.style.display = 'flex';
@@ -1981,10 +2031,14 @@ function stepMinute(d) {
   if (tot >= 720) { tot -= 720; isAM = !isAM; }
   curH = Math.floor(tot / 60) || 12;
   curM = tot % 60;
-  // Track signed jump offset cleanly in Smart Lesson & Level 5!
+  // Track signed jump offset cleanly in Lesson Steps 4-5 & Level 5!
   const m = curMission();
-  if (currentMode === 'smartLesson' || (currentMode === 'lvl5' && m && m.isTimeTravel)) {
+  const isLessonJump = (currentMode === 'lesson' && (LESSON_STEPS[lessonIdx].kind === 'ela_sub' || LESSON_STEPS[lessonIdx].kind === 'before_after'));
+  if (isLessonJump || (currentMode === 'lvl5' && m && m.isTimeTravel)) {
     netJumpMins = Math.max(-60, Math.min(60, netJumpMins + d));
+  }
+  if (currentMode === 'lesson' && LESSON_STEPS[lessonIdx].kind === 'add5') {
+    logicAddMins = curM === 0 ? 60 : curM;
   }
   renderClock();
   renderControls();
@@ -2106,13 +2160,17 @@ function initClockDrag() {
       const snapped = (Math.round((Math.round(c.deg / 6) % 60) / step) * step) % 60;
       curM = snapped;
       const mNow = curMission();
-      if (currentMode === 'smartLesson' || (currentMode === 'lvl5' && mNow && mNow.isTimeTravel)) {
+      const isLessonJump = (currentMode === 'lesson' && (LESSON_STEPS[lessonIdx].kind === 'ela_sub' || LESSON_STEPS[lessonIdx].kind === 'before_after'));
+      if (isLessonJump || (currentMode === 'lvl5' && mNow && mNow.isTimeTravel)) {
         const refTot = (refH % 12) * 60 + refM;
         const curTot = (curH % 12) * 60 + curM;
         let diff = curTot - refTot;
         if (diff > 360) diff -= 720;
         if (diff < -360) diff += 720;
         netJumpMins = Math.max(-60, Math.min(60, diff));
+      }
+      if (currentMode === 'lesson' && LESSON_STEPS[lessonIdx].kind === 'add5') {
+        logicAddMins = curM === 0 ? 60 : curM;
       }
       renderClock();
     }
@@ -2165,7 +2223,7 @@ function renderControls() {
   const title = document.getElementById('promptTitle');
   const sub = document.getElementById('promptSub');
 
-  // === MODE 1: INTERACTIVE 4-STEP LESSON ===
+  // === MODE 1: UNIFIED 5-STEP ZERO-MULTIPLICATION LOGIC FOUNDATION ===
   if (currentMode === 'lesson') {
     const st = LESSON_STEPS[lessonIdx];
     icon.textContent = st.icon;
@@ -2175,89 +2233,132 @@ function renderControls() {
       `<span class="dot ${i < lessonIdx ? 'done' : (i === lessonIdx ? 'cur' : '')}"></span>`
     ).join('');
 
-    const demosHtml = st.demos.map((d, idx) =>
-      `<button class="demo-pill ${(curH === d.h && curM === d.m) ? 'active' : ''}" data-demo="${idx}">${d.label}</button>`
-    ).join('');
-
     const isLast = lessonIdx === LESSON_STEPS.length - 1;
+    let interactiveHtml = '';
+
+    if (st.kind === 'add5') {
+      interactiveHtml = `
+        <div class="jump-row">
+          <button class="jump-btn fwd" id="btnAdd5Plus">✋ زوّدي ${fmtNum(5)} دقايق (+${fmtNum(5)})</button>
+          <button class="jump-btn reset" id="btnAdd5Reset" title="ابدأي من صفر">↺</button>
+          <button class="jump-btn back" id="btnAdd5Minus">نقصي ${fmtNum(5)} (-${fmtNum(5)})</button>
+        </div>`;
+    } else if (st.kind === 'pizza') {
+      interactiveHtml = `
+        <div class="lesson-demos">
+          <button class="demo-pill ${logicPizzaSlices===1?'active':''}" data-ps="1">🍕 حتة<br><small>(ربع)</small></button>
+          <button class="demo-pill ${logicPizzaSlices===2?'active':''}" data-ps="2">🍕 حتتين<br><small>(نص)</small></button>
+          <button class="demo-pill ${logicPizzaSlices===3?'active':''}" data-ps="3">🍕 3 حتت<br><small>(إلا ربع)</small></button>
+          <button class="demo-pill ${logicPizzaSlices===4?'active':''}" data-ps="4">🍕 4 حتت<br><small>(كاملة!)</small></button>
+        </div>`;
+    } else if (st.kind === 'ela_sub' || st.kind === 'before_after') {
+      const demosHtml = st.demos.map((d, idx) =>
+        `<button class="demo-pill ${(netJumpMins === d.jump) ? 'active' : ''}" data-ldemo="${idx}">${d.label}</button>`
+      ).join('');
+      interactiveHtml = `<div class="lesson-demos">${demosHtml}</div>`;
+    } else {
+      const demosHtml = st.demos.map((d, idx) =>
+        `<button class="demo-pill ${(curH === d.h && curM === d.m) ? 'active' : ''}" data-hdemo="${idx}">${d.label}</button>`
+      ).join('');
+      interactiveHtml = `<div class="lesson-demos">${demosHtml}</div>`;
+    }
+
     box.innerHTML = `
-      <div class="lesson-demos">${demosHtml}</div>
+      ${interactiveHtml}
       <div class="lesson-nav">
         ${lessonIdx > 0 ? '<button class="btn-lesson-prev" id="btnPrevStep">السابق</button>' : ''}
         <button class="btn-lesson-next" id="btnNextStep">${isLast ? '🎮 فهمت! يلا نلعب!' : 'الخطوة اللي بعدها ◀'}</button>
       </div>
     `;
 
-    box.querySelectorAll('[data-demo]').forEach(btn => {
-      btn.onclick = () => {
-        const d = st.demos[Number(btn.dataset.demo)];
-        curH = d.h; curM = d.m;
+    // Wire Step 2: Pure +5 Addition Counter (NO multiplication!)
+    if (st.kind === 'add5') {
+      const updateAdd5Callout = (prevM, nowM, isPlus) => {
+        curH = 12;
+        curM = nowM === 60 ? 0 : nowM;
         renderClock();
-        renderControls();
-        speakTime(curH, curM);
-        const ph = getClockPhrase(curH, curM);
-        setCallout(ph.tip, ph.isPink ? 'pink' : 'good');
+        if (nowM === 0) {
+          setCallout('✋ دوسي «زوّدي 5 دقايق» عشان نجمع نقط الساعة سوا!', 'warm');
+        } else if (nowM === 60) {
+          setCallout(`🎉 ${fmtNum(55)} + ${fmtNum(5)} = ${fmtNum(60)} دقيقة! لفة كاملة = ساعة كاملة (${fmtNum(60)} دقيقة)!`, 'good');
+        } else if (nowM === 15) {
+          setCallout(`✋ ${fmtNum(prevM)} ${isPlus ? '+' : '-'} ${fmtNum(5)} = ${fmtNum(15)} دقيقة (وصلنا لـ 3 = ربع ساعة!)`, 'good');
+        } else if (nowM === 30) {
+          setCallout(`✋ ${fmtNum(prevM)} ${isPlus ? '+' : '-'} ${fmtNum(5)} = ${fmtNum(30)} دقيقة (وصلنا لـ 6 = نص ساعة!)`, 'good');
+        } else {
+          setCallout(`✋ بالجمع بس: ${fmtNum(prevM)} ${isPlus ? '+' : '-'} ${fmtNum(5)} = ${fmtNum(nowM)} دقيقة!`, 'warm');
+        }
       };
-    });
+      document.getElementById('btnAdd5Plus').onclick = () => {
+        const prev = logicAddMins;
+        logicAddMins = logicAddMins >= 60 ? 5 : logicAddMins + 5;
+        updateAdd5Callout(prev === 60 ? 0 : prev, logicAddMins, true);
+      };
+      document.getElementById('btnAdd5Minus').onclick = () => {
+        const prev = logicAddMins;
+        logicAddMins = Math.max(0, logicAddMins - 5);
+        updateAdd5Callout(prev, logicAddMins, false);
+      };
+      document.getElementById('btnAdd5Reset').onclick = () => {
+        logicAddMins = 0;
+        updateAdd5Callout(0, 0, true);
+      };
+    } else if (st.kind === 'pizza') {
+      const pizzaNotes = {
+        1: { h: 3, m: 15, kind: 'good', text: '🍕 حتة واحدة (ربع) = 5 + 5 + 5 = 15 دقيقة ➔ الساعة 3 وربع!' },
+        2: { h: 3, m: 30, kind: 'good', text: '🍕 حتتين (نص) = 15 + 15 = 30 دقيقة ➔ الساعة 3 ونص!' },
+        3: { h: 3, m: 45, kind: 'pink', text: '🍕 3 حتت: 30 + 15 = 45 دقيقة ➔ فاضل حتة فاضية (15 د) وتبقى 4 (4 إلا ربع)!' },
+        4: { h: 4, m: 0,  kind: 'warm', text: '🍕 4 حتت: 45 + 15 = 60 دقيقة ➔ الفطيرة كملت = الساعة 4 بالظبط!' },
+      };
+      box.querySelectorAll('[data-ps]').forEach(btn => {
+        btn.onclick = () => {
+          logicPizzaSlices = Number(btn.dataset.ps);
+          const info = pizzaNotes[logicPizzaSlices];
+          curH = info.h; curM = info.m;
+          renderClock();
+          renderControls();
+          speakTime(curH, curM);
+          setCallout(info.text, info.kind);
+        };
+      });
+    } else if (st.kind === 'ela_sub' || st.kind === 'before_after') {
+      box.querySelectorAll('[data-ldemo]').forEach(btn => {
+        btn.onclick = () => {
+          const d = st.demos[Number(btn.dataset.ldemo)];
+          const doneFn = () => {
+            speakTime(curH, curM);
+            setCallout(d.eq, d.jump < 0 ? 'pink' : 'good');
+          };
+          if (d.animate) {
+            animateTimeJump(st.refH, st.refM, d.jump, doneFn);
+          } else {
+            stopJumpAnim();
+            refH = st.refH; refM = st.refM;
+            setTimeFromRefAndJump(st.refH, st.refM, d.jump);
+            renderClock();
+            renderControls();
+            doneFn();
+          }
+        };
+      });
+    } else {
+      box.querySelectorAll('[data-hdemo]').forEach(btn => {
+        btn.onclick = () => {
+          const d = st.demos[Number(btn.dataset.hdemo)];
+          curH = d.h; curM = d.m;
+          renderClock();
+          renderControls();
+          speakTime(curH, curM);
+          setCallout(`🟠 العقرب البرتقالي عند ${fmtNum(curH)} ➔ الساعة ${fmtNum(curH)} بالظبط!`, 'good');
+        };
+      });
+    }
 
     const prev = document.getElementById('btnPrevStep');
     if (prev) prev.onclick = () => loadLessonStep(lessonIdx - 1);
     document.getElementById('btnNextStep').onclick = () => {
-      if (isLast) startMode('lvl1');
-      else loadLessonStep(lessonIdx + 1);
-    };
-    return;
-  }
-
-  // === MODE 1B: INTERACTIVE 4-STEP SMART LESSON (إلا / قبل / بعد) ===
-  if (currentMode === 'smartLesson') {
-    const st = SMART_LESSON_STEPS[smartIdx];
-    icon.textContent = st.icon;
-    title.textContent = st.title;
-    sub.textContent = st.sub;
-    dots.innerHTML = SMART_LESSON_STEPS.map((_, i) =>
-      `<span class="dot ${i < smartIdx ? 'done' : (i === smartIdx ? 'cur' : '')}"></span>`
-    ).join('');
-
-    const demosHtml = st.demos.map((d, idx) =>
-      `<button class="demo-pill ${(netJumpMins === d.jump) ? 'active' : ''}" data-sdemo="${idx}">${d.label}</button>`
-    ).join('');
-
-    const isLast = smartIdx === SMART_LESSON_STEPS.length - 1;
-    box.innerHTML = `
-      <div class="lesson-demos">${demosHtml}</div>
-      <div class="lesson-nav">
-        ${smartIdx > 0 ? '<button class="btn-lesson-prev" id="btnPrevSmart">السابق</button>' : ''}
-        <button class="btn-lesson-next" id="btnNextSmart">${isLast ? '🧠 فهمت! يلا نحل التحدي!' : 'الخطوة اللي بعدها ◀'}</button>
-      </div>
-    `;
-
-    box.querySelectorAll('[data-sdemo]').forEach(btn => {
-      btn.onclick = () => {
-        const d = st.demos[Number(btn.dataset.sdemo)];
-        const finishFn = () => {
-          speakTime(curH, curM);
-          const ph = getClockPhrase(curH, curM);
-          setCallout(`${ph.text} (${fmtNum(curH,true)}:${fmtNum(curM,true)}) — ${ph.tip}`, d.jump < 0 ? 'pink' : 'good');
-        };
-        if (d.animate) {
-          animateTimeJump(st.refH, st.refM, d.jump, finishFn);
-        } else {
-          stopJumpAnim();
-          refH = st.refH; refM = st.refM;
-          setTimeFromRefAndJump(st.refH, st.refM, d.jump);
-          renderClock();
-          renderControls();
-          finishFn();
-        }
-      };
-    });
-
-    const prev = document.getElementById('btnPrevSmart');
-    if (prev) prev.onclick = () => loadSmartStep(smartIdx - 1);
-    document.getElementById('btnNextSmart').onclick = () => {
       if (isLast) startMode('lvl5');
-      else loadSmartStep(smartIdx + 1);
+      else loadLessonStep(lessonIdx + 1);
     };
     return;
   }
@@ -2496,24 +2597,11 @@ function loadLessonStep(idx) {
   lessonIdx = idx;
   const st = LESSON_STEPS[idx];
   curH = st.h; curM = st.m; isAM = st.am;
-  netJumpMins = 0;
-  showHint = false; locked = false;
-  renderClock();
-  renderControls();
-  setCallout(st.callout, st.calloutKind);
-  playVoice(st.id);
-}
-
-function loadSmartStep(idx) {
-  stopVoice();
-  stopJumpAnim();
-  smartIdx = idx;
-  const st = SMART_LESSON_STEPS[idx];
-  refH = st.refH; refM = st.refM;
-  curH = st.h; curM = st.m; isAM = st.am;
+  refH = st.refH || st.h; refM = st.refM || 0;
   netJumpMins = st.initJump || 0;
+  if (st.kind === 'add5') logicAddMins = st.initAddMins || 15;
+  if (st.kind === 'pizza') logicPizzaSlices = st.initSlices || 1;
   showHint = false; locked = false;
-  setActiveHandMode('min');
   renderClock();
   renderControls();
   setCallout(st.callout, st.calloutKind);
@@ -2536,7 +2624,7 @@ function loadMission(speak) {
   if (speak) playVoice(m.id);
 }
 
-function startMode(mode) {
+function startMode(mode, startStep = 0) {
   stopVoice();
   stopJumpAnim();
   currentMode = mode;
@@ -2545,11 +2633,7 @@ function startMode(mode) {
   showScreen('play');
 
   if (mode === 'lesson') {
-    loadLessonStep(0);
-    return;
-  }
-  if (mode === 'smartLesson') {
-    loadSmartStep(0);
+    loadLessonStep(startStep);
     return;
   }
   if (mode === 'sandbox') {
@@ -2602,8 +2686,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.getElementById('btnSelectHour').onclick = () => setActiveHandMode('hour');
   document.getElementById('btnSelectMin').onclick = () => setActiveHandMode('min');
-  document.getElementById('btnStartLesson').onclick = () => startMode('lesson');
-  document.getElementById('btnStartSmartLesson').onclick = () => startMode('smartLesson');
+  document.getElementById('btnStartLesson').onclick = () => startMode('lesson', 0);
+  document.getElementById('btnStartSmartLesson').onclick = () => startMode('lesson', 3);
   document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => startMode(b.dataset.mode));
 
   document.getElementById('btnHome').onclick = () => { stopVoice(); stopJumpAnim(); currentMode = 'home'; showScreen('home'); };
@@ -2614,7 +2698,6 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('btnWelcome').onclick = () => playVoice('welcome');
   document.getElementById('btnReplay').onclick = () => {
     if (currentMode === 'lesson') playVoice(LESSON_STEPS[lessonIdx].id);
-    else if (currentMode === 'smartLesson') playVoice(SMART_LESSON_STEPS[smartIdx].id);
     else if (currentMode === 'sandbox') speakTime(curH, curM);
     else { const m = curMission(); if (m) playVoice(m.id); }
   };
@@ -2633,8 +2716,8 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 window.loloGame = {
-  getState: () => ({ currentMode, lessonIdx, smartIdx, missionIdx, curH, curM, refH, refM, netJumpMins, isAM, showHint, stars: totalStars() }),
-  startMode, loadLessonStep, loadSmartStep, setMinutesDirect, stepHour, stepMinute
+  getState: () => ({ currentMode, lessonIdx, logicAddMins, logicPizzaSlices, missionIdx, curH, curM, refH, refM, netJumpMins, isAM, showHint, stars: totalStars() }),
+  startMode, loadLessonStep, setMinutesDirect, stepHour, stepMinute
 };
 </script>
 </body>
