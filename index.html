@@ -228,37 +228,50 @@ button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
   justify-content: center;
 }
 
-/* Primary Action 1: Learn First */
+/* Primary Action 1: Two Clear Lesson Cards */
+.learn-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+@media (min-width: 680px) {
+  .learn-grid { grid-template-columns: 1fr 1fr; }
+}
 .learn-cta {
   width: 100%;
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
   text-align: right;
-  padding: 16px 18px;
-  border-radius: 24px;
+  padding: 13px 15px;
+  border-radius: 22px;
   background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
-  border: 3.5px solid var(--ink);
-  box-shadow: 0 7px 0 var(--ink);
+  border: 3px solid var(--ink);
+  box-shadow: 0 6px 0 var(--ink);
   color: var(--ink);
-  margin-bottom: 18px;
 }
-.learn-cta:hover { transform: translateY(-2px); box-shadow: 0 9px 0 var(--ink); }
+.learn-cta.smart-cta {
+  background: linear-gradient(135deg, #EDE9FE 0%, #FCE7F3 100%);
+}
+.learn-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 0 var(--ink); }
 .learn-cta:active { transform: translateY(3px); box-shadow: 0 3px 0 var(--ink); }
 .learn-icon {
-  width: 62px;
-  height: 62px;
+  width: 54px;
+  height: 54px;
   flex-shrink: 0;
-  border-radius: 18px;
+  border-radius: 16px;
   background: #FFFFFF;
-  border: 3px solid var(--gold-dark);
+  border: 2.5px solid var(--gold-dark);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 34px;
+  font-size: 30px;
 }
-.learn-cta h2 { margin: 0; font-size: clamp(20px, 4.5vw, 24px); font-weight: 900; }
-.learn-cta span { display: block; font-size: 14.5px; font-weight: 700; color: #78350F; margin-top: 2px; }
+.smart-cta .learn-icon { border-color: var(--purple); }
+.learn-cta h2 { margin: 0; font-size: clamp(18px, 4.2vw, 21px); font-weight: 900; line-height: 1.2; }
+.learn-cta span { display: block; font-size: 13.5px; font-weight: 700; color: #78350F; margin-top: 2px; }
+.smart-cta span { color: #5B21B6; }
 
 /* Play Levels Grid (4 clean simple tiles) */
 .group-label {
@@ -300,6 +313,17 @@ button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 .level-tile.l2 { background: #E0F2FE; }
 .level-tile.l3 { background: #FFE4E6; }
 .level-tile.l4 { background: #D1FAE5; }
+.level-tile.l5 {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  justify-content: space-between;
+  text-align: right;
+  min-height: 82px;
+  padding: 12px 16px;
+  background: linear-gradient(135deg, #EDE9FE 0%, #FFE4E6 100%);
+}
+.l5-left { display: flex; align-items: center; gap: 12px; }
+.l5-meta { display: flex; flex-direction: column; gap: 2px; }
 
 .tile-emoji { font-size: 36px; line-height: 1; }
 .tile-num {
@@ -689,6 +713,61 @@ button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
   box-shadow: 0 4px 0 var(--min-dark);
 }
 
+/* Time-Travel Jump Controls (Level 5: قبل ⏪ / ↺ / بعد ⏩) */
+.jump-row {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 7px;
+  align-items: stretch;
+}
+.jump-btn {
+  min-height: 52px;
+  padding: 6px 8px;
+  border-radius: 16px;
+  font-size: 14.5px;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+.jump-btn.back {
+  background: #FCE7F3;
+  color: #9D174D;
+  border: 2.5px solid #DB2777;
+  box-shadow: 0 4px 0 #DB2777;
+}
+.jump-btn.fwd {
+  background: #D1FAE5;
+  color: #065F46;
+  border: 2.5px solid #059669;
+  box-shadow: 0 4px 0 #059669;
+}
+.jump-btn.reset {
+  min-width: 48px;
+  padding: 6px 10px;
+  background: #FFFFFF;
+  color: var(--ink);
+  border: 2.5px solid var(--ink);
+  box-shadow: 0 4px 0 var(--ink);
+  font-size: 18px;
+}
+.jump-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 900;
+  background: #F1F5F9;
+  border: 2px solid #94A3B8;
+  color: var(--ink);
+}
+.jump-pill.back { background: #FCE7F3; border-color: #DB2777; color: #9D174D; }
+.jump-pill.fwd  { background: #D1FAE5; border-color: #059669; color: #065F46; }
+
 /* Primary Big Go + Hint Row */
 .action-row {
   display: flex;
@@ -770,17 +849,17 @@ button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 /* Lesson Interactive Demo Buttons */
 .lesson-demos {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
-  gap: 6px;
+  grid-template-columns: repeat(auto-fit, minmax(74px, 1fr));
+  gap: 5px;
 }
 .demo-pill {
-  min-height: 46px;
-  padding: 6px 8px;
-  border-radius: 14px;
+  min-height: 44px;
+  padding: 5px 5px;
+  border-radius: 13px;
   background: #FFFFFF;
   border: 2.5px solid var(--ink);
   box-shadow: 0 3px 0 var(--ink);
-  font-size: 14px;
+  font-size: 12.5px;
   font-weight: 900;
   color: var(--ink);
   white-space: nowrap;
@@ -899,16 +978,25 @@ button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
       <button id="btnWelcome" class="big-voice-circle" aria-label="اسمعي الترحيب">🔊</button>
     </div>
 
-    <!-- Step 1: Learn First! -->
-    <button class="learn-cta" id="btnStartLesson">
-      <div class="learn-icon">📖</div>
-      <div>
-        <h2>تعالي أفهمك الساعة الأول!</h2>
-        <span>٤ خطوات سهلة أوي بالصوت والصور (قبل اللعب)</span>
-      </div>
-    </button>
+    <!-- Step 1: Two Clear Lessons (Basics + Tricky Before/After/Ela!) -->
+    <div class="learn-grid">
+      <button class="learn-cta" id="btnStartLesson">
+        <div class="learn-icon">📖</div>
+        <div>
+          <h2>تعالي أفهمك الساعة الأول!</h2>
+          <span>٤ خطوات: بالظبط / ونص / وربع وإلا ربع</span>
+        </div>
+      </button>
+      <button class="learn-cta smart-cta" id="btnStartSmartLesson">
+        <div class="learn-icon">🧠</div>
+        <div>
+          <h2>شرح الأسئلة الذكية!</h2>
+          <span>٤ خطوات: قبل / بعد / إلا تلت وإلا خمسة</span>
+        </div>
+      </button>
+    </div>
 
-    <!-- Step 2: 4 Simple Play Levels -->
+    <!-- Step 2: 5 Simple Play Levels -->
     <h3 class="group-label">🎮 يلا نلعب ونكسب نجوم:</h3>
     <div class="levels-grid">
       <button class="level-tile l1" data-mode="lvl1">
@@ -934,6 +1022,16 @@ button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
         <span class="tile-emoji">🏆</span>
         <span class="tile-name">بطلة الساعة</span>
         <span class="tile-stars" id="stars_lvl4">☆ ☆ ☆ ☆ ☆</span>
+      </button>
+      <button class="level-tile l5" data-mode="lvl5">
+        <div class="l5-left">
+          <span class="tile-emoji">🧠</span>
+          <div class="l5-meta">
+            <span class="tile-num" style="align-self:flex-start;">المستوى ٥ — جديد!</span>
+            <span class="tile-name">تحدي الأسئلة الذكية (قبل / بعد / إلا تلت)</span>
+          </div>
+        </div>
+        <span class="tile-stars" id="stars_lvl5">☆ ☆ ☆ ☆ ☆ ☆ ☆ ☆</span>
       </button>
     </div>
 
@@ -1036,7 +1134,10 @@ button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
             <!-- Pink Quarter-To Remaining Slice (at :45 "إلا ربع") -->
             <path id="quarterToPath" d="" fill="#F43F5E" opacity="0"/>
 
-            <!-- Subtle ticks & optional 5-min labels (ONLY in L4 minute counting) -->
+            <!-- Visual 5-Minute Hop Arcs Layer (Smart Lesson & Level 5 Before/After!) -->
+            <g id="hopArcsLayer" pointer-events="none"></g>
+
+            <!-- Subtle ticks & optional 5-min labels (ONLY in L4/L5/Smart Lesson) -->
             <g id="ticksLayer"></g>
             <g id="minNumsLayer" opacity="0"></g>
 
@@ -1104,6 +1205,7 @@ button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
             <span class="dh" id="digH">03</span><span class="dc">:</span><span class="dm" id="digM">00</span>
           </div>
           <div class="spoken-pill" id="spokenPill">الساعة 3 بالظبط</div>
+          <div class="jump-pill" id="jumpPill" style="display:none;"></div>
         </div>
 
         <!-- Single Clean Callout Line -->
@@ -1132,7 +1234,7 @@ button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 /* =====================================================================
    LOLO'S MAGIC CLOCK V2 — ZERO ANNOYING SFX, CRYSTAL-CLEAR AGE-7 UX
    ===================================================================== */
-const AUDIO_B64 = {"h_1": "audio/h_1.mp3", "h_10": "audio/h_10.mp3", "h_11": "audio/h_11.mp3", "h_12": "audio/h_12.mp3", "h_2": "audio/h_2.mp3", "h_3": "audio/h_3.mp3", "h_4": "audio/h_4.mp3", "h_5": "audio/h_5.mp3", "h_6": "audio/h_6.mp3", "h_7": "audio/h_7.mp3", "h_8": "audio/h_8.mp3", "h_9": "audio/h_9.mp3", "hint_ela_roba": "audio/hint_ela_roba.mp3", "hint_general": "audio/hint_general.mp3", "lesson_1": "audio/lesson_1.mp3", "lesson_2": "audio/lesson_2.mp3", "lesson_3": "audio/lesson_3.mp3", "lesson_4": "audio/lesson_4.mp3", "lvl1_intro": "audio/lvl1_intro.mp3", "lvl2_intro": "audio/lvl2_intro.mp3", "lvl3_intro": "audio/lvl3_intro.mp3", "lvl4_intro": "audio/lvl4_intro.mp3", "lvl_complete": "audio/lvl_complete.mp3", "m1_1": "audio/m1_1.mp3", "m1_2": "audio/m1_2.mp3", "m1_3": "audio/m1_3.mp3", "m1_4": "audio/m1_4.mp3", "m2_1": "audio/m2_1.mp3", "m2_2": "audio/m2_2.mp3", "m2_3": "audio/m2_3.mp3", "m2_4": "audio/m2_4.mp3", "m3_1": "audio/m3_1.mp3", "m3_2": "audio/m3_2.mp3", "m3_3": "audio/m3_3.mp3", "m3_4": "audio/m3_4.mp3", "m4_1": "audio/m4_1.mp3", "m4_2": "audio/m4_2.mp3", "m4_3": "audio/m4_3.mp3", "m4_4": "audio/m4_4.mp3", "m4_5": "audio/m4_5.mp3", "min_0": "audio/min_0.mp3", "min_10": "audio/min_10.mp3", "min_15": "audio/min_15.mp3", "min_20": "audio/min_20.mp3", "min_25": "audio/min_25.mp3", "min_30": "audio/min_30.mp3", "min_35": "audio/min_35.mp3", "min_40": "audio/min_40.mp3", "min_45": "audio/min_45.mp3", "min_5": "audio/min_5.mp3", "min_50": "audio/min_50.mp3", "min_55": "audio/min_55.mp3", "try_1": "audio/try_1.mp3", "try_2": "audio/try_2.mp3", "try_3": "audio/try_3.mp3", "welcome": "audio/welcome.mp3", "win_1": "audio/win_1.mp3", "win_2": "audio/win_2.mp3", "win_3": "audio/win_3.mp3", "win_4": "audio/win_4.mp3"};
+const AUDIO_B64 = {"h_1": "audio/h_1.mp3", "h_10": "audio/h_10.mp3", "h_11": "audio/h_11.mp3", "h_12": "audio/h_12.mp3", "h_2": "audio/h_2.mp3", "h_3": "audio/h_3.mp3", "h_4": "audio/h_4.mp3", "h_5": "audio/h_5.mp3", "h_6": "audio/h_6.mp3", "h_7": "audio/h_7.mp3", "h_8": "audio/h_8.mp3", "h_9": "audio/h_9.mp3", "hint_ela_roba": "audio/hint_ela_roba.mp3", "hint_general": "audio/hint_general.mp3", "hint_smart": "audio/hint_smart.mp3", "lesson_1": "audio/lesson_1.mp3", "lesson_2": "audio/lesson_2.mp3", "lesson_3": "audio/lesson_3.mp3", "lesson_4": "audio/lesson_4.mp3", "lvl1_intro": "audio/lvl1_intro.mp3", "lvl2_intro": "audio/lvl2_intro.mp3", "lvl3_intro": "audio/lvl3_intro.mp3", "lvl4_intro": "audio/lvl4_intro.mp3", "lvl5_intro": "audio/lvl5_intro.mp3", "lvl_complete": "audio/lvl_complete.mp3", "m1_1": "audio/m1_1.mp3", "m1_2": "audio/m1_2.mp3", "m1_3": "audio/m1_3.mp3", "m1_4": "audio/m1_4.mp3", "m2_1": "audio/m2_1.mp3", "m2_2": "audio/m2_2.mp3", "m2_3": "audio/m2_3.mp3", "m2_4": "audio/m2_4.mp3", "m3_1": "audio/m3_1.mp3", "m3_2": "audio/m3_2.mp3", "m3_3": "audio/m3_3.mp3", "m3_4": "audio/m3_4.mp3", "m4_1": "audio/m4_1.mp3", "m4_2": "audio/m4_2.mp3", "m4_3": "audio/m4_3.mp3", "m4_4": "audio/m4_4.mp3", "m4_5": "audio/m4_5.mp3", "m5_1": "audio/m5_1.mp3", "m5_2": "audio/m5_2.mp3", "m5_3": "audio/m5_3.mp3", "m5_4": "audio/m5_4.mp3", "m5_5": "audio/m5_5.mp3", "m5_6": "audio/m5_6.mp3", "m5_7": "audio/m5_7.mp3", "m5_8": "audio/m5_8.mp3", "min_0": "audio/min_0.mp3", "min_10": "audio/min_10.mp3", "min_15": "audio/min_15.mp3", "min_20": "audio/min_20.mp3", "min_25": "audio/min_25.mp3", "min_30": "audio/min_30.mp3", "min_35": "audio/min_35.mp3", "min_40": "audio/min_40.mp3", "min_45": "audio/min_45.mp3", "min_5": "audio/min_5.mp3", "min_50": "audio/min_50.mp3", "min_55": "audio/min_55.mp3", "smart_1": "audio/smart_1.mp3", "smart_2": "audio/smart_2.mp3", "smart_3": "audio/smart_3.mp3", "smart_4": "audio/smart_4.mp3", "try_1": "audio/try_1.mp3", "try_2": "audio/try_2.mp3", "try_3": "audio/try_3.mp3", "welcome": "audio/welcome.mp3", "win_1": "audio/win_1.mp3", "win_2": "audio/win_2.mp3", "win_3": "audio/win_3.mp3", "win_4": "audio/win_4.mp3"};
 
 // ---- Digits (123 <-> ١٢٣) ----
 const AR_DIGITS = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
@@ -1274,6 +1376,66 @@ const LESSON_STEPS = [
   }
 ];
 
+// ---- 4-STEP SMART LESSON DATA (إلا خمسة / إلا عشرة / إلا ربع / إلا تلت + قبل ⏪ / بعد ⏩) ----
+const SMART_LESSON_STEPS = [
+  {
+    id: 'smart_1',
+    icon: '🔍',
+    title: '١) سر كلمة «إلا» (فاضل كام لـ ١٢؟)',
+    sub: 'عدّي النطات لورا من 12: إلا خمسة، إلا عشرة، إلا ربع، إلا تلت!',
+    refH: 9, refM: 0, h: 8, m: 40, am: true, initJump: -20,
+    callout: '🔴 عند 8 فاضل 4 نطات (20 دقيقة) وتبقى 9 ➔ عشان كده اسمها «9 إلا تلت» (08:40)!',
+    calloutKind: 'pink',
+    demos: [
+      { label: 'إلا خمسة', jump: -5 },
+      { label: 'إلا عشرة', jump: -10 },
+      { label: 'إلا ربع', jump: -15 },
+      { label: 'إلا تلت', jump: -20 },
+    ]
+  },
+  {
+    id: 'smart_2',
+    icon: '⏪',
+    title: '٢) 9:00 — قبل ربع ساعة كانت كام؟',
+    sub: '«قبل» = نرجع 3 نطات لورا! شوفي العقرب بيعدي 12 ويرجع لـ 8!',
+    refH: 9, refM: 0, h: 9, m: 0, am: true, initJump: 0,
+    callout: '⏪ دوسي «ارجعي ربع ساعة» وشوفيها بترجع 3 نطات: 8:55 ➔ 8:50 ➔ 8:45 (9 إلا ربع)!',
+    calloutKind: 'pink',
+    demos: [
+      { label: '🏁 دلوقتي 9:00', jump: 0 },
+      { label: '⏪ قبل ربع ساعة (-15)', jump: -15, animate: true },
+    ]
+  },
+  {
+    id: 'smart_3',
+    icon: '⏱️',
+    title: '٣) قبل 5 / 10 دقايق / نص ساعة!',
+    sub: 'جربي كل رجعة من الساعة 9:00 وشوفي النتيجة!',
+    refH: 9, refM: 0, h: 8, m: 50, am: true, initJump: -10,
+    callout: '⏪ من 9:00: نطتين لورا = 9 إلا عشرة (8:50)، ونص دايرة لورا = 8 ونص (8:30)!',
+    calloutKind: 'pink',
+    demos: [
+      { label: '⏪ قبل 5 دقايق', jump: -5, animate: true },
+      { label: '⏪ قبل 10 دقايق', jump: -10, animate: true },
+      { label: '⏪ قبل نص ساعة', jump: -30, animate: true },
+    ]
+  },
+  {
+    id: 'smart_4',
+    icon: '⚡',
+    title: '٤) الفرق بين «قبل ⏪» و«بعد ⏩»',
+    sub: '«قبل» نرجع لورا عكس العقرب — «بعد» نمشي لقدّام مع العقرب!',
+    refH: 4, refM: 0, h: 4, m: 0, am: false, initJump: 0,
+    callout: '⚡ من 4:00: قبل ربع ساعة = 4 إلا ربع (3:45) | بعد ربع ساعة = 4 وربع (4:15)!',
+    calloutKind: 'good',
+    demos: [
+      { label: '⏪ قبل ربع ساعة', jump: -15, animate: true },
+      { label: '🏁 4:00', jump: 0 },
+      { label: '⏩ بعد ربع ساعة', jump: 15, animate: true },
+    ]
+  }
+];
+
 // ---- GAME LEVELS ----
 const LEVELS = {
   lvl1: {
@@ -1304,7 +1466,7 @@ const LEVELS = {
     ]
   },
   lvl4: {
-    id: 'lvl4', name: 'بطلة الساعة', introVoice: 'lvl4_intro', minMode: 'five', showMinNums: true, nextLevel: null,
+    id: 'lvl4', name: 'بطلة الساعة', introVoice: 'lvl4_intro', minMode: 'five', showMinNums: true, nextLevel: 'lvl5',
     missions: [
       { id:'m4_1', type:'read', emoji:'🎫', h:4,  m:30, am:false, label:'الساعة كام دلوقتي؟', sub:'اختاري التذكرة الصح', options:[{h:4,m:30},{h:5,m:30},{h:4,m:15}] },
       { id:'m4_2', type:'set',  emoji:'🐰', h:3,  m:10, am:false, label:'3 وعشرة (3:10)',     sub:'البرتقالي عند 3، والأزرق عند 10 (رقم 2)', startH:1, startM:0 },
@@ -1312,15 +1474,33 @@ const LEVELS = {
       { id:'m4_4', type:'set',  emoji:'🚂', h:5,  m:20, am:false, label:'5 وتلت (5:20)',      sub:'البرتقالي عند 5، والأزرق عند 20 (رقم 4)', startH:2, startM:0 },
       { id:'m4_5', type:'read', emoji:'🏆', h:11, m:15, am:true,  label:'آخر تذكرة يا بطلة!', sub:'اختاري الوقت الصح', options:[{h:11,m:15},{h:11,m:45},{h:3,m:55}] },
     ]
+  },
+  lvl5: {
+    id: 'lvl5', name: 'الأسئلة الذكية', introVoice: 'lvl5_intro', minMode: 'jump', showMinNums: true, nextLevel: null,
+    missions: [
+      { id:'m5_1', type:'set',  emoji:'⏪', h:8, m:45, am:true,  startH:9, startM:0,  isTimeTravel:true, label:'9:00 — قبل ربع ساعة؟', sub:'دوسي ⏪ قبل (-5) تلات مرات (15 دقيقة لورا)', hintText:'💡 من 9:00 ارجعي 3 نطات لورا ➔ 8:45 (9 إلا ربع)!' },
+      { id:'m5_2', type:'set',  emoji:'⏪', h:5, m:50, am:true,  startH:6, startM:0,  isTimeTravel:true, label:'6:00 — قبل 10 دقايق؟', sub:'ارجعي نطتين لورا (⏪ -5 مرتين)', hintText:'💡 من 6:00 نطتين لورا ➔ 5:50 (6 إلا عشرة)!' },
+      { id:'m5_3', type:'set',  emoji:'🍕', h:4, m:30, am:false, startH:5, startM:0,  isTimeTravel:true, label:'5:00 — قبل نص ساعة؟', sub:'ارجعي نص دايرة لورا (6 نطات لحد رقم 6)', hintText:'💡 من 5:00 ارجعي نص دايرة لورا ➔ 4:30 (4 ونص)!' },
+      { id:'m5_4', type:'set',  emoji:'🔴', h:3, m:40, am:false, startH:4, startM:0,  isTimeTravel:true, label:'اظبطي: 4 إلا تلت', sub:'إلا تلت = 4 نطات قبل 12 (عند رقم 8)', hintText:'💡 4 إلا تلت = 4 نطات قبل 4:00 ➔ 3:40 (عند رقم 8)!' },
+      { id:'m5_5', type:'set',  emoji:'⏪', h:7, m:55, am:true,  startH:8, startM:0,  isTimeTravel:true, label:'8:00 — قبل 5 دقايق؟', sub:'ارجعي نطة واحدة لورا (8 إلا خمسة!)', hintText:'💡 نطة واحدة قبل 8:00 ➔ 7:55 (8 إلا خمسة)!' },
+      { id:'m5_6', type:'set',  emoji:'⏩', h:3, m:0,  am:false, startH:2, startM:45, isTimeTravel:true, label:'3 إلا ربع — بعد ربع ساعة؟', sub:'«بعد» يعني نمشي 3 نطات لقدّام (⏩ +5)!', hintText:'💡 من 2:45 امشي 3 نطات لقدّام ➔ توصل 3:00 بالظبط!' },
+      { id:'m5_7', type:'set',  emoji:'⏪', h:4, m:15, am:false, startH:4, startM:30, isTimeTravel:true, label:'4 ونص — قبل ربع ساعة؟', sub:'ارجعي 3 نطات لورا من رقم 6 لرقم 3', hintText:'💡 من 4:30 ارجعي 3 نطات لورا ➔ 4:15 (4 وربع)!' },
+      { id:'m5_8', type:'read', emoji:'🧠', h:7, m:40, am:true,  label:'اقرئي الساعة يا ذكية!', sub:'فاضل 4 نطات (تلت ساعة) وتوصل لـ 8!', options:[{h:7,m:40},{h:6,m:40},{h:7,m:45}] },
+    ]
   }
 };
 
 // ---- State ----
-let currentMode = 'home'; // 'home' | 'lesson' | 'sandbox' | 'lvl1'..'lvl4'
+let currentMode = 'home'; // 'home' | 'lesson' | 'smartLesson' | 'sandbox' | 'lvl1'..'lvl5'
 let lessonIdx = 0;
+let smartIdx = 0;
 let missionIdx = 0;
 let curH = 3;
 let curM = 0;
+let refH = 9;
+let refM = 0;
+let netJumpMins = 0; // Signed minutes jumped from refH:refM in smartLesson / lvl5
+let jumpAnimTimer = null;
 let isAM = true;
 let showHint = false;
 let wrongCount = 0;
@@ -1347,7 +1527,7 @@ function totalStars() {
 }
 function updateHomeStars() {
   document.getElementById('starNum').textContent = fmtNum(totalStars());
-  ['lvl1','lvl2','lvl3','lvl4'].forEach(lid => {
+  ['lvl1','lvl2','lvl3','lvl4','lvl5'].forEach(lid => {
     const el = document.getElementById('stars_' + lid);
     if (el) el.textContent = LEVELS[lid].missions.map(m => savedStars[m.id] ? '⭐' : '☆').join(' ');
   });
@@ -1480,7 +1660,7 @@ function chugTrain() {
 function curMission() { return LEVELS[currentMode] ? LEVELS[currentMode].missions[missionIdx] : null; }
 function isReadMode() { const m = curMission(); return !!(m && m.type === 'read'); }
 function getStep() {
-  if (currentMode === 'sandbox') return 5;
+  if (currentMode === 'sandbox' || currentMode === 'smartLesson') return 5;
   if (currentMode === 'lesson') return 15;
   const lv = LEVELS[currentMode];
   if (!lv) return 5;
@@ -1488,6 +1668,103 @@ function getStep() {
   if (lv.minMode === 'half') return 30;
   if (lv.minMode === 'quarters') return 15;
   return 5;
+}
+
+function stopJumpAnim() {
+  if (jumpAnimTimer) { clearInterval(jumpAnimTimer); jumpAnimTimer = null; }
+}
+
+function setTimeFromRefAndJump(rH, rM, jumpDelta) {
+  let tot = (rH % 12) * 60 + rM + jumpDelta;
+  while (tot < 0) tot += 720;
+  tot = tot % 720;
+  curH = Math.floor(tot / 60) || 12;
+  curM = tot % 60;
+  netJumpMins = jumpDelta;
+}
+
+function animateTimeJump(rH, rM, targetJump, onFinish = null) {
+  stopJumpAnim();
+  refH = rH; refM = rM;
+  if (targetJump === 0) {
+    setTimeFromRefAndJump(rH, rM, 0);
+    renderClock();
+    renderControls();
+    if (onFinish) onFinish();
+    return;
+  }
+  const dir = targetJump > 0 ? 5 : -5;
+  const totalSteps = Math.abs(Math.round(targetJump / 5));
+  let stepNow = 0;
+  setTimeFromRefAndJump(rH, rM, 0);
+  renderClock();
+  jumpAnimTimer = setInterval(() => {
+    stepNow++;
+    setTimeFromRefAndJump(rH, rM, stepNow * dir);
+    renderClock();
+    renderControls();
+    if (stepNow >= totalSteps) {
+      stopJumpAnim();
+      if (onFinish) onFinish();
+    }
+  }, 260);
+}
+
+// Draw crisp 5-minute Hop Arcs (pink/magenta backward ⏪, emerald green forward ⏩) + Start Flag
+function renderHopArcs() {
+  const g = document.getElementById('hopArcsLayer');
+  g.innerHTML = '';
+  const m = curMission();
+  const isJumpView = (currentMode === 'smartLesson') || (currentMode === 'lvl5' && m && m.isTimeTravel);
+  if (!isJumpView) return;
+
+  const NS = 'http://www.w3.org/2000/svg';
+  // Subtle ghost marker showing where the Minute Hand started (refM)
+  const startDeg = refM * 6;
+  const sp = polar(108, startDeg);
+  const sLine = document.createElementNS(NS, 'line');
+  sLine.setAttribute('x1', CX); sLine.setAttribute('y1', CY);
+  sLine.setAttribute('x2', sp.x.toFixed(1)); sLine.setAttribute('y2', sp.y.toFixed(1));
+  sLine.setAttribute('stroke', '#94A3B8'); sLine.setAttribute('stroke-width', '3');
+  sLine.setAttribute('stroke-dasharray', '4 5'); sLine.setAttribute('opacity', '0.7');
+  g.appendChild(sLine);
+
+  const sDot = document.createElementNS(NS, 'circle');
+  sDot.setAttribute('cx', sp.x.toFixed(1)); sDot.setAttribute('cy', sp.y.toFixed(1));
+  sDot.setAttribute('r', '5.5'); sDot.setAttribute('fill', '#FFFFFF');
+  sDot.setAttribute('stroke', '#475569'); sDot.setAttribute('stroke-width', '2.4');
+  g.appendChild(sDot);
+
+  if (netJumpMins === 0) return;
+
+  const dir = netJumpMins > 0 ? 1 : -1;
+  const hops = Math.min(12, Math.abs(Math.round(netJumpMins / 5)));
+  const color = dir < 0 ? '#DB2777' : '#059669';
+
+  for (let k = 0; k < hops; k++) {
+    const a1 = ((startDeg + dir * k * 30) % 360 + 360) % 360;
+    const a2 = ((startDeg + dir * (k + 1) * 30) % 360 + 360) % 360;
+    const aMid = ((startDeg + dir * (k + 0.5) * 30) % 360 + 360) % 360;
+    const p1 = polar(109, a1);
+    const p2 = polar(109, a2);
+    const pm = polar(121, aMid); // outward playful hop bump!
+
+    const path = document.createElementNS(NS, 'path');
+    path.setAttribute('d', `M ${p1.x.toFixed(1)} ${p1.y.toFixed(1)} Q ${pm.x.toFixed(1)} ${pm.y.toFixed(1)} ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`);
+    path.setAttribute('fill', 'none');
+    path.setAttribute('stroke', color);
+    path.setAttribute('stroke-width', '3.5');
+    path.setAttribute('stroke-linecap', 'round');
+    path.setAttribute('stroke-dasharray', '5 4');
+    g.appendChild(path);
+
+    const dot = document.createElementNS(NS, 'circle');
+    dot.setAttribute('cx', p2.x.toFixed(1)); dot.setAttribute('cy', p2.y.toFixed(1));
+    dot.setAttribute('r', k === hops - 1 ? '6' : '4');
+    dot.setAttribute('fill', color);
+    dot.setAttribute('stroke', '#FFFFFF'); dot.setAttribute('stroke-width', '1.8');
+    g.appendChild(dot);
+  }
 }
 
 function setCallout(text, kind = '') {
@@ -1538,13 +1815,16 @@ function renderClock() {
   const isRead = isReadMode();
   const showGuides = !isRead;
 
-  // 4-corner Arabic Signposts (بالظبط / وربع / ونص / إلا ربع) — visible in Lesson, Sandbox, L1-L3!
-  const showSignposts = (currentMode === 'lesson' || currentMode === 'sandbox' || currentMode === 'lvl1' || currentMode === 'lvl2' || currentMode === 'lvl3');
+  // 4-corner Arabic Signposts (بالظبط / وربع / ونص / إلا ربع) — visible in Lessons, Sandbox, L1-L3, L5 set!
+  const showSignposts = (currentMode === 'lesson' || currentMode === 'smartLesson' || currentMode === 'sandbox' || currentMode === 'lvl1' || currentMode === 'lvl2' || currentMode === 'lvl3' || (currentMode === 'lvl5' && !isRead));
   document.getElementById('signpostsLayer').setAttribute('opacity', showSignposts ? '1' : '0');
 
-  // Optional 5-min outer dots ONLY in L4 set challenges
-  const show5Min = (currentMode === 'lvl4' && !isRead);
+  // Optional 5-min outer dots in L4 set, Smart Lesson, and L5 set!
+  const show5Min = ((currentMode === 'lvl4' || currentMode === 'lvl5') && !isRead) || currentMode === 'smartLesson';
   document.getElementById('minNumsLayer').setAttribute('opacity', show5Min ? '1' : '0');
+
+  // Render 5-min visual hop arcs (for Smart Lesson & Level 5 Before/After!)
+  renderHopArcs();
 
   // Hour House Wedge + Halo
   const zStart = (curH % 12) * 30;
@@ -1565,27 +1845,53 @@ function renderClock() {
     qt.setAttribute('opacity', '0');
   }
 
+  const strip = document.getElementById('handModeStrip');
+  if (strip) strip.style.display = (currentMode === 'smartLesson' || isRead) ? 'none' : 'grid';
+
   // Readout pill visibility
   const readout = document.getElementById('clockReadout');
   const digPill = document.getElementById('digitalPill');
   const spPill = document.getElementById('spokenPill');
+  const jpPill = document.getElementById('jumpPill');
   const ph = getClockPhrase(curH, curM);
+  const mNow = curMission();
+  const isL5Jump = (currentMode === 'lvl5' && mNow && mNow.isTimeTravel);
 
-  if (currentMode === 'lesson' || currentMode === 'sandbox') {
+  if (currentMode === 'lesson' || currentMode === 'smartLesson' || currentMode === 'sandbox') {
     readout.style.display = 'flex';
     digPill.style.display = 'inline-flex';
     spPill.style.display = 'inline-flex';
     document.getElementById('digH').textContent = fmtNum(curH, true);
     document.getElementById('digM').textContent = fmtNum(curM, true);
     spPill.textContent = ph.text;
+    jpPill.style.display = 'none';
+  } else if (isL5Jump) {
+    readout.style.display = 'flex';
+    digPill.style.display = showHint ? 'inline-flex' : 'none';
+    spPill.style.display = 'none';
+    document.getElementById('digH').textContent = fmtNum(curH, true);
+    document.getElementById('digM').textContent = fmtNum(curM, true);
+    jpPill.style.display = 'inline-flex';
+    if (netJumpMins === 0) {
+      jpPill.className = 'jump-pill';
+      jpPill.textContent = `🚩 البداية: ${fmtNum(refH)}:${fmtNum(refM, true)}`;
+    } else {
+      const hops = Math.abs(Math.round(netJumpMins / 5));
+      jpPill.className = 'jump-pill ' + (netJumpMins < 0 ? 'back' : 'fwd');
+      jpPill.textContent = netJumpMins < 0
+        ? `⏪ رجعتي ${fmtNum(Math.abs(netJumpMins))} دقيقة (${fmtNum(hops)} نطات)`
+        : `⏩ مشيتي ${fmtNum(netJumpMins)} دقيقة (${fmtNum(hops)} نطات)`;
+    }
   } else if (showHint && !isRead) {
     readout.style.display = 'flex';
     digPill.style.display = 'inline-flex';
     spPill.style.display = 'none';
+    jpPill.style.display = 'none';
     document.getElementById('digH').textContent = fmtNum(curH, true);
     document.getElementById('digM').textContent = fmtNum(curM, true);
   } else {
     readout.style.display = 'none';
+    jpPill.style.display = 'none';
   }
 
   // Hint Ghost Layer
@@ -1669,11 +1975,17 @@ function stepHour(d) {
 function stepMinute(d) {
   if (locked || isReadMode()) return;
   if (getStep() === 0) return;
+  stopJumpAnim();
   let tot = (curH % 12) * 60 + curM + d;
   if (tot < 0) { tot += 720; isAM = !isAM; }
   if (tot >= 720) { tot -= 720; isAM = !isAM; }
   curH = Math.floor(tot / 60) || 12;
   curM = tot % 60;
+  // Track signed jump offset cleanly in Smart Lesson & Level 5!
+  const m = curMission();
+  if (currentMode === 'smartLesson' || (currentMode === 'lvl5' && m && m.isTimeTravel)) {
+    netJumpMins = Math.max(-60, Math.min(60, netJumpMins + d));
+  }
   renderClock();
   renderControls();
   if (currentMode === 'sandbox') {
@@ -1793,6 +2105,15 @@ function initClockDrag() {
       liveDragMinDeg = c.deg;
       const snapped = (Math.round((Math.round(c.deg / 6) % 60) / step) * step) % 60;
       curM = snapped;
+      const mNow = curMission();
+      if (currentMode === 'smartLesson' || (currentMode === 'lvl5' && mNow && mNow.isTimeTravel)) {
+        const refTot = (refH % 12) * 60 + refM;
+        const curTot = (curH % 12) * 60 + curM;
+        let diff = curTot - refTot;
+        if (diff > 360) diff -= 720;
+        if (diff < -360) diff += 720;
+        netJumpMins = Math.max(-60, Math.min(60, diff));
+      }
       renderClock();
     }
   });
@@ -1888,6 +2209,59 @@ function renderControls() {
     return;
   }
 
+  // === MODE 1B: INTERACTIVE 4-STEP SMART LESSON (إلا / قبل / بعد) ===
+  if (currentMode === 'smartLesson') {
+    const st = SMART_LESSON_STEPS[smartIdx];
+    icon.textContent = st.icon;
+    title.textContent = st.title;
+    sub.textContent = st.sub;
+    dots.innerHTML = SMART_LESSON_STEPS.map((_, i) =>
+      `<span class="dot ${i < smartIdx ? 'done' : (i === smartIdx ? 'cur' : '')}"></span>`
+    ).join('');
+
+    const demosHtml = st.demos.map((d, idx) =>
+      `<button class="demo-pill ${(netJumpMins === d.jump) ? 'active' : ''}" data-sdemo="${idx}">${d.label}</button>`
+    ).join('');
+
+    const isLast = smartIdx === SMART_LESSON_STEPS.length - 1;
+    box.innerHTML = `
+      <div class="lesson-demos">${demosHtml}</div>
+      <div class="lesson-nav">
+        ${smartIdx > 0 ? '<button class="btn-lesson-prev" id="btnPrevSmart">السابق</button>' : ''}
+        <button class="btn-lesson-next" id="btnNextSmart">${isLast ? '🧠 فهمت! يلا نحل التحدي!' : 'الخطوة اللي بعدها ◀'}</button>
+      </div>
+    `;
+
+    box.querySelectorAll('[data-sdemo]').forEach(btn => {
+      btn.onclick = () => {
+        const d = st.demos[Number(btn.dataset.sdemo)];
+        const finishFn = () => {
+          speakTime(curH, curM);
+          const ph = getClockPhrase(curH, curM);
+          setCallout(`${ph.text} (${fmtNum(curH,true)}:${fmtNum(curM,true)}) — ${ph.tip}`, d.jump < 0 ? 'pink' : 'good');
+        };
+        if (d.animate) {
+          animateTimeJump(st.refH, st.refM, d.jump, finishFn);
+        } else {
+          stopJumpAnim();
+          refH = st.refH; refM = st.refM;
+          setTimeFromRefAndJump(st.refH, st.refM, d.jump);
+          renderClock();
+          renderControls();
+          finishFn();
+        }
+      };
+    });
+
+    const prev = document.getElementById('btnPrevSmart');
+    if (prev) prev.onclick = () => loadSmartStep(smartIdx - 1);
+    document.getElementById('btnNextSmart').onclick = () => {
+      if (isLast) startMode('lvl5');
+      else loadSmartStep(smartIdx + 1);
+    };
+    return;
+  }
+
   // === MODE 2: FREE PLAY SANDBOX ===
   if (currentMode === 'sandbox') {
     icon.textContent = '🎡';
@@ -1967,6 +2341,13 @@ function renderControls() {
         <button class="step-btn m" id="btnMPlus">🔵 + ${fmtNum(5)} دقايق</button>
         <button class="step-btn m" id="btnMMinus">🔵 - ${fmtNum(5)} دقايق</button>
       </div>`;
+  } else if (lv.minMode === 'jump') {
+    helperRow = `
+      <div class="jump-row">
+        <button class="jump-btn back" id="btnJumpBack">⏪ قبل (-${fmtNum(5)} د)</button>
+        <button class="jump-btn reset" id="btnJumpReset" aria-label="رجوع للبداية" title="رجوع لبداية السؤال">↺</button>
+        <button class="jump-btn fwd" id="btnJumpFwd">⏩ بعد (+${fmtNum(5)} د)</button>
+      </div>`;
   }
 
   box.innerHTML = `
@@ -1981,6 +2362,15 @@ function renderControls() {
   const mp = document.getElementById('btnMPlus'), mm = document.getElementById('btnMMinus');
   if (mp) mp.onclick = () => stepMinute(5);
   if (mm) mm.onclick = () => stepMinute(-5);
+  const jb = document.getElementById('btnJumpBack'), jf = document.getElementById('btnJumpFwd'), jr = document.getElementById('btnJumpReset');
+  if (jb) jb.onclick = () => stepMinute(-5);
+  if (jf) jf.onclick = () => stepMinute(5);
+  if (jr) jr.onclick = () => {
+    stopJumpAnim();
+    setTimeFromRefAndJump(refH, refM, 0);
+    renderClock();
+    renderControls();
+  };
   document.getElementById('btnGo').onclick = checkSet;
   document.getElementById('btnHelp').onclick = showVisualHint;
 }
@@ -1991,7 +2381,10 @@ function showVisualHint() {
   if (!m || m.type !== 'set') return;
   showHint = true;
   renderClock();
-  if (m.isQuarterTo) {
+  if (m.hintText) {
+    setCallout(m.hintText, 'hint');
+    playVoice('hint_smart');
+  } else if (m.isQuarterTo) {
     setCallout(`💡 «${m.label}» = دوسي على رقم ${fmtNum(m.h)} ودوسي زرار «إلا ربع»!`, 'hint');
     playVoice('hint_ela_roba');
   } else {
@@ -2099,9 +2492,11 @@ function showScreen(name) {
 
 function loadLessonStep(idx) {
   stopVoice();
+  stopJumpAnim();
   lessonIdx = idx;
   const st = LESSON_STEPS[idx];
   curH = st.h; curM = st.m; isAM = st.am;
+  netJumpMins = 0;
   showHint = false; locked = false;
   renderClock();
   renderControls();
@@ -2109,28 +2504,52 @@ function loadLessonStep(idx) {
   playVoice(st.id);
 }
 
+function loadSmartStep(idx) {
+  stopVoice();
+  stopJumpAnim();
+  smartIdx = idx;
+  const st = SMART_LESSON_STEPS[idx];
+  refH = st.refH; refM = st.refM;
+  curH = st.h; curM = st.m; isAM = st.am;
+  netJumpMins = st.initJump || 0;
+  showHint = false; locked = false;
+  setActiveHandMode('min');
+  renderClock();
+  renderControls();
+  setCallout(st.callout, st.calloutKind);
+  playVoice(st.id);
+}
+
 function loadMission(speak) {
+  stopJumpAnim();
   const m = curMission();
   if (!m) return;
   showHint = false; wrongCount = 0; locked = false;
   isAM = m.am;
   curH = m.type === 'set' ? m.startH : m.h;
   curM = m.type === 'set' ? m.startM : m.m;
+  refH = curH; refM = curM; netJumpMins = 0;
+  if (m.isTimeTravel) setActiveHandMode('min');
   renderClock();
   renderControls();
-  // Keep callout clean/hidden initially during play so all buttons stay visible above fold on small phones!
   setCallout('');
   if (speak) playVoice(m.id);
 }
 
 function startMode(mode) {
   stopVoice();
+  stopJumpAnim();
   currentMode = mode;
   showHint = false; wrongCount = 0; locked = false;
+  netJumpMins = 0;
   showScreen('play');
 
   if (mode === 'lesson') {
     loadLessonStep(0);
+    return;
+  }
+  if (mode === 'smartLesson') {
+    loadSmartStep(0);
     return;
   }
   if (mode === 'sandbox') {
@@ -2184,16 +2603,18 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('btnSelectHour').onclick = () => setActiveHandMode('hour');
   document.getElementById('btnSelectMin').onclick = () => setActiveHandMode('min');
   document.getElementById('btnStartLesson').onclick = () => startMode('lesson');
+  document.getElementById('btnStartSmartLesson').onclick = () => startMode('smartLesson');
   document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => startMode(b.dataset.mode));
 
-  document.getElementById('btnHome').onclick = () => { stopVoice(); currentMode = 'home'; showScreen('home'); };
+  document.getElementById('btnHome').onclick = () => { stopVoice(); stopJumpAnim(); currentMode = 'home'; showScreen('home'); };
   document.getElementById('btnModalHome').onclick = () => {
-    stopVoice(); document.getElementById('winModal').classList.remove('open');
+    stopVoice(); stopJumpAnim(); document.getElementById('winModal').classList.remove('open');
     currentMode = 'home'; showScreen('home');
   };
   document.getElementById('btnWelcome').onclick = () => playVoice('welcome');
   document.getElementById('btnReplay').onclick = () => {
     if (currentMode === 'lesson') playVoice(LESSON_STEPS[lessonIdx].id);
+    else if (currentMode === 'smartLesson') playVoice(SMART_LESSON_STEPS[smartIdx].id);
     else if (currentMode === 'sandbox') speakTime(curH, curM);
     else { const m = curMission(); if (m) playVoice(m.id); }
   };
@@ -2212,8 +2633,8 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 window.loloGame = {
-  getState: () => ({ currentMode, lessonIdx, missionIdx, curH, curM, isAM, showHint, stars: totalStars() }),
-  startMode, loadLessonStep, setMinutesDirect, stepHour, stepMinute
+  getState: () => ({ currentMode, lessonIdx, smartIdx, missionIdx, curH, curM, refH, refM, netJumpMins, isAM, showHint, stars: totalStars() }),
+  startMode, loadLessonStep, loadSmartStep, setMinutesDirect, stepHour, stepMinute
 };
 </script>
 </body>
